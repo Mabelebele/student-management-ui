@@ -1,0 +1,98 @@
+<div class="page-header">
+  <button mat-icon-button (click)="goBack()" aria-label="Back">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <h1>Student Profile</h1>
+  <span class="spacer"></span>
+  <ng-container *ngIf="student">
+    <button mat-stroked-button color="accent" (click)="editStudent()">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </button>
+    <button mat-stroked-button color="warn" (click)="deleteStudent()">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+  </ng-container>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <mat-spinner diameter="48"></mat-spinner>
+</div>
+
+<ng-container *ngIf="!loading && student">
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <div mat-card-avatar class="avatar">
+        {{ student.firstName[0] }}{{ student.lastName[0] }}
+      </div>
+      <mat-card-title>{{ student.firstName }} {{ student.lastName }}</mat-card-title>
+      <mat-card-subtitle>{{ student.email }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-divider></mat-divider>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>badge</mat-icon>
+            Student ID
+          </span>
+          <span class="value">{{ student.id }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>person</mat-icon>
+            Full Name
+          </span>
+          <span class="value">{{ student.firstName }} {{ student.lastName }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>email</mat-icon>
+            Email
+          </span>
+          <span class="value">{{ student.email }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>cake</mat-icon>
+            Date of Birth
+          </span>
+          <span class="value">{{ student.dateOfBirth ? (student.dateOfBirth | date:'longDate') : '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>book</mat-icon>
+            Major
+          </span>
+          <span class="value">
+            <mat-chip *ngIf="student.major; else noMajor">{{ student.major }}</mat-chip>
+            <ng-template #noMajor>—</ng-template>
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>schedule</mat-icon>
+            Created At
+          </span>
+          <span class="value">{{ student.createdAt | date:'medium' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">
+            <mat-icon>update</mat-icon>
+            Last Updated
+          </span>
+          <span class="value">{{ student.updatedAt | date:'medium' }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

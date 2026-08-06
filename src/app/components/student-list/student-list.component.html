@@ -1,0 +1,83 @@
+<div class="page-header">
+  <h1>Students</h1>
+  <button mat-raised-button color="primary" (click)="addStudent()">
+    <mat-icon>add</mat-icon>
+    Add Student
+  </button>
+</div>
+
+<mat-card>
+  <mat-card-content>
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>Search students...</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Name, email, major..." #input>
+    </mat-form-field>
+
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+
+    <div class="table-container" *ngIf="!loading">
+      <table mat-table [dataSource]="dataSource" matSort class="full-width">
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+          <td mat-cell *matCellDef="let student">{{ student.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="firstName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>First Name</th>
+          <td mat-cell *matCellDef="let student">{{ student.firstName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="lastName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Last Name</th>
+          <td mat-cell *matCellDef="let student">{{ student.lastName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let student">{{ student.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="major">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Major</th>
+          <td mat-cell *matCellDef="let student">{{ student.major || '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="dateOfBirth">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Date of Birth</th>
+          <td mat-cell *matCellDef="let student">{{ student.dateOfBirth | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let student">
+            <button mat-icon-button color="primary" (click)="viewStudent(student.id)" matTooltip="View">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="editStudent(student.id)" matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteStudent(student)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="student-row"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" colspan="7">
+            <mat-icon>search_off</mat-icon>
+            <span>No students found matching "{{ input.value }}"</span>
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" showFirstLastButtons></mat-paginator>
+    </div>
+  </mat-card-content>
+</mat-card>

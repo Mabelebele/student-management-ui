@@ -1,0 +1,68 @@
+<div class="page-header">
+  <button mat-icon-button (click)="onCancel()" aria-label="Back">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <h1>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h1>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <mat-spinner diameter="48"></mat-spinner>
+</div>
+
+<mat-card *ngIf="!loading" class="form-card">
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" placeholder="e.g. John">
+          <mat-error *ngIf="f['firstName'].hasError('required')">First name is required</mat-error>
+          <mat-error *ngIf="f['firstName'].hasError('maxlength')">Max 100 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" placeholder="e.g. Doe">
+          <mat-error *ngIf="f['lastName'].hasError('required')">Last name is required</mat-error>
+          <mat-error *ngIf="f['lastName'].hasError('maxlength')">Max 100 characters</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput formControlName="email" type="email" placeholder="e.g. john.doe@example.com">
+        <mat-error *ngIf="f['email'].hasError('required')">Email is required</mat-error>
+        <mat-error *ngIf="f['email'].hasError('email')">Enter a valid email address</mat-error>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Date of Birth</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dateOfBirth">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="f['dateOfBirth'].hasError('matDatepickerParse')">Invalid date</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Major</mat-label>
+          <mat-icon matPrefix>book</mat-icon>
+          <input matInput formControlName="major" placeholder="e.g. Computer Science">
+          <mat-error *ngIf="f['major'].hasError('maxlength')">Max 100 characters</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="saving">
+          Cancel
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving">
+          <mat-spinner *ngIf="saving" diameter="20" class="spinner-inline"></mat-spinner>
+          <mat-icon *ngIf="!saving">{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+          {{ isEditMode ? 'Save Changes' : 'Create Student' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
